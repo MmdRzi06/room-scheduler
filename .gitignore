@@ -224,4 +224,5 @@ __marimo__/
 
 .vscode/
 src/database
-script/
+script/commands.xlsx
+script/log.txt
