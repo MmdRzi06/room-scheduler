@@ -165,7 +165,7 @@ def print_peak_occupancy() -> None:
 		while not heap.empty() and heap.min() <= (week, day, node.window.start):
 			heap.extract_min()
 
-		heap.insert((week, day, node.window.start))
+		heap.insert((week, day, node.window.end))
 
 		if len(heap) >= max_num_rooms:
 			max_num_rooms = len(heap)
@@ -174,7 +174,7 @@ def print_peak_occupancy() -> None:
 	if best_node is None:
 		print("no reservations.")
 	else:
-		print(f"{max_num_rooms} rooms, week {node.week.value} {node.day.name.lower()} at {node.window.start.strftime("%H:%M")}")			
+		print(f"{max_num_rooms} rooms, week {best_node.week.value} {best_node.day.name.lower()} at {best_node.window.start.strftime("%H:%M")}")			
 
 def print_conflicting_reservations(room_name: str, week: Week, day: Day, window: interval) -> None:
 	_check_room(room_name)
