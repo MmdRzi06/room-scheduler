@@ -10,12 +10,16 @@ class tree:
 		self._root: tree_node | None = None
 		self.name: str = name
 
-	def insert(self, name: str, week: Week, day: Day, window: interval) -> None:
+	def insert(self, name: str, week: Week, day: Day, window: interval, id_override: int = None) -> None:
+		if id_override is None:
+			tree.id_counter += 1
+			id = tree.id_counter
+		else:
+			id = id_override
 
 		def _insert(root: tree_node | None, name: str, week: Week, day: Day, window: interval) -> tree_node:
 			if root is None:
-				tree.id_counter += 1
-				return tree_node(tree.id_counter, name, week, day, window)
+				return tree_node(id, name, week, day, window)
 
 			comparison_result = root.compare(week, day, window)
 			if comparison_result == tree_node.comparison_result.BEFORE:
