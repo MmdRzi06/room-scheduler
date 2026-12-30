@@ -26,12 +26,16 @@ def add_room(room_name: str) -> None:
 	
 	_trees[room_name] = tree(room_name)
 
+	print("room added successfully.")
+
 	_save()
 
 def remove_room(room_name: str) -> None:
 	_check_room(room_name)
 
 	del _trees[room_name]
+
+	print("room removed successfully.")
 
 	_save()
 
@@ -45,6 +49,8 @@ def edit_room(room_name: str, new_name: str) -> None:
 
 	tree_.name = new_name
 	_trees[new_name] = tree_
+
+	print("room name changed successfully.")
 
 	_save()
 
@@ -63,12 +69,16 @@ def add_reservation(room_name: str, name: str, week: Week, day: Day, window: int
 
 	_trees[room_name].insert(name, week, day, window)
 
+	print(f"reservation added successfully with ID {tree.id_counter}.")
+
 	_save()
 
 def remove_reservation(room_name: str, week: Week, day: Day, window: interval) -> None:
 	_check_room(room_name)
 
 	_trees[room_name].delete(week, day, window)
+
+	print(f"reservation removed successfully.")
 
 	_save()
 
@@ -94,6 +104,8 @@ def edit_reservation(reservation_id: int, new_name: str | None, new_week: Week |
 
 	_trees[room_name].insert(name_, week_, day_, window_, id_override=node.id)
 
+	print(f"reservation edited successfully.")
+
 	_save()
 	
 def add_reservation_weekly(room_name: str, name: str, day: Day, window: interval) -> None:
@@ -101,6 +113,8 @@ def add_reservation_weekly(room_name: str, name: str, day: Day, window: interval
 
 	for week in Week:
 		_trees[room_name].insert(name, week, day, window)
+
+	print(f"reservations added successfully.")
 
 	_save()
 
