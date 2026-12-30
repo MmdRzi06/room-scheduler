@@ -90,7 +90,7 @@ class tree:
 		def _get_remove_min_node(root: tree_node) -> tuple[tree_node, tree_node]:
 			if root.left is None:
 				return root.right, root
-			root.left, smallest = tree._get_remove_min_node(root.left)
+			root.left, smallest = _get_remove_min_node(root.left)
 			return tree_node.rebalance(root), smallest
 		
 		def _delete(root: tree_node | None, week: Week, day: Day, window: interval) -> tree_node:
@@ -144,9 +144,9 @@ class tree:
 				conflicts.append(root)
 				return
 			elif comparison_result == tree_node.comparison_result.OVERLAP:
-				conflicts.append(root)
 				if root.window.start > window.start:
 					fill_list(root.left)
+				conflicts.append(root)
 				if root.window.end < window.end:
 					fill_list(root.right)
 			elif comparison_result == tree_node.comparison_result.AFTER:
