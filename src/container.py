@@ -114,7 +114,7 @@ def add_reservation_weekly(room_name: str, name: str, day: Day, window: interval
 	for week in Week:
 		_trees[room_name].insert(name, week, day, window)
 
-	print(f"reservations added successfully.")
+	print("reservations added successfully.")
 
 	_save()
 
