@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f6">
+  <title>SCHEDULER</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="calendar.css">
+  <script defer src="calendar.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="overlap" viewBox="0 0 24 24"><rect x="3" y="3" width="12" height="12" rx="2"/><rect x="9" y="9" width="12" height="12" rx="2"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M3 21h18M6 17v-6m6 6V3m6 14V8"/></symbol>
+  <symbol id="board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m6-16v16"/></symbol>
+  <symbol id="lines" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.7M3 12h.7M3 18h.7"/></symbol>
+  <symbol id="door" viewBox="0 0 24 24"><path d="M3 21h18M6 21V4l11-2v19M13 12h.2"/></symbol>
+  <symbol id="rooms-icon" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 16 12-12a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+</svg>
+<button id="shade" hidden aria-label="Close sidebar"></button>
+<aside id="side">
+  <div class="brand">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#115f50"/><path fill="#fff" d="M8 10h8v17H8zM19 10h9v7h-9z"/><path fill="#b9ee97" d="M19 20h9v7h-9z"/></svg>
+    SCHEDULER
+    <button class="icon mobile" id="close-side" aria-label="Close sidebar"><svg><use href="#x"/></svg></button>
+  </div>
+  <div class="section-title">Weeks</div>
+  <nav id="weeks" aria-label="Select week"></nav>
+  <div class="rule"></div>
+  <div class="section-title">Rooms<button class="icon" id="room-add" aria-label="Add room" title="Add room"><svg><use href="#plus"/></svg></button></div>
+  <nav id="rooms" aria-label="Filter by room"></nav>
+  <nav class="side-footer" aria-label="Schedule tools">
+    <div class="section-title">Tools</div>
+    <button id="free"><svg><use href="#clock"/></svg>Find free time</button>
+    <button id="check"><svg><use href="#overlap"/></svg>Check conflicts</button>
+    <button id="peak"><svg><use href="#bars"/></svg>Peak occupancy</button>
+    <button id="remove-name"><svg><use href="#trash"/></svg>Delete by name</button>
+  </nav>
+</aside>
+<main>
+  <header>
+    <div class="navigation">
+      <button class="icon mobile" id="open-side" aria-label="Open rooms and weeks"><svg><use href="#menu"/></svg></button>
+      <h1 id="heading">Week 1</h1>
+      <button class="icon" id="back" aria-label="Previous week"><svg><use href="#prev"/></svg></button>
+      <button class="icon" id="forward" aria-label="Next week"><svg><use href="#next"/></svg></button>
+    </div>
+    <div class="actions">
+      <button class="icon" id="search-open" aria-label="Search reservations" title="Search reservations"><svg><use href="#search"/></svg></button>
+      <div class="switch">
+        <button id="week-view"><svg><use href="#board"/></svg>Week</button>
+        <button id="agenda-view"><svg><use href="#lines"/></svg>Agenda</button>
+      </div>
+    </div>
+    <button id="new" aria-label="New reservation" class="primary"><svg><use href="#plus"/></svg>New reservation</button>
+  </header>
+  <div id="summary"></div>
+  <div id="canvas">
+    <div id="scroll"><div id="grid"></div></div>
+    <div id="empty" hidden>
+      <div class="art"><svg><use href="#door"/></svg></div>
+      <h2>Add your first room</h2>
+      <p>Create a room to start booking time on the calendar.</p>
+      <button class="primary" id="first"><svg><use href="#plus"/></svg>Add room</button>
+    </div>
+  </div>
+</main>
+<dialog id="modal" aria-labelledby="modal-title">
+  <header><h2 id="modal-title"></h2><button class="icon" id="close" aria-label="Close"><svg><use href="#x"/></svg></button></header>
+  <form id="form">
+    <div id="fields"></div>
+    <div id="feedback" role="status" hidden></div>
+    <div id="error" role="alert"></div>
+    <footer>
+      <button type="button" class="secondary" id="cancel">Cancel</button>
+      <button type="button" class="secondary" id="edit" hidden><svg aria-hidden="true"><use href="#pencil"/></svg>Edit</button>
+      <button type="submit" class="primary" id="submit"></button>
+    </footer>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
