@@ -86,6 +86,8 @@ def edit_reservation(reservation_id: int, new_name: str | None, new_week: Week |
 	if new_name is None and new_week is None and new_day is None and new_window is None:
 		raise ValueError("provide at least one item.")
 
+	node = None
+
 	for room in _trees.values():
 		node = room.find_by_id(reservation_id)
 		if node is not None:
