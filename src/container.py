@@ -73,7 +73,7 @@ def find_reservation_by_id(reservation_id: int) -> None:
 	for room_name, room in _trees.items():
 		node = room.find_by_id(reservation_id)
 		if node is not None:
-			print(f"reservation found (room \"{room_name}):\n   {node}")
+			print(f"reservation found (room \"{room_name}\"):\n   {node}")
 			return
 
 	raise LookupError(f"reservation with ID {reservation_id} not found.")
@@ -174,7 +174,8 @@ def print_peak_occupancy() -> None:
 	if best_node is None:
 		print("no reservations.")
 	else:
-		print(f"{max_num_rooms} rooms, week {best_node.week.value} {best_node.day.name.lower()} at {best_node.window.start.strftime("%H:%M")}")			
+		label = "room" if max_num_rooms == 1 else "rooms"
+		print(f"{max_num_rooms} {label}, week {best_node.week.value} {best_node.day.name.lower()} at {best_node.window.start:%H:%M}")
 
 def print_conflicting_reservations(room_name: str, week: Week, day: Day, window: interval) -> None:
 	_check_room(room_name)
