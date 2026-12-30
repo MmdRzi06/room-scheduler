@@ -59,6 +59,9 @@ def _add_room(args) -> None:
 def _remove_room(args) -> None:
 	container.remove_room(args.room_name)
 
+def _edit_room(args) -> None:
+	container.edit_room(args.room_name, args.new_name)
+
 def _find_room(args) -> None:
 	container.find_room(args.room_name)
 
@@ -70,6 +73,9 @@ def _add_reservation(args) -> None:
 
 def _remove_reservation(args) -> None:
 	container.remove_reservation(args.room_name, args.week, args.day, args.time_window)
+
+def _edit_reservation(args) -> None:
+	container.edit_reservation(args.id, args.name, args.week, args.day, args.window)
 
 def _add_reservation_weekly(args) -> None:
 	container.add_reservation_weekly(args.room_name, args.reservation_name, args.day, args.time_window)
@@ -125,10 +131,19 @@ _add_room_parser.set_defaults(func=_add_room)
 _remove_room_parser = _subparsers.add_parser(
 	name="remove-room",
 	description="remove a room.",
-	help="remove a room"
+	help="remove a room."
 )
 _remove_room_parser.add_argument("room_name", type=str)
 _remove_room_parser.set_defaults(func=_remove_room)
+
+_edit_room_parser = _subparsers.add_parser(
+	name="edit-room",
+	description="edit a room's name.",
+	help="edit a room's name."
+)
+_edit_room_parser.add_argument("room_name", type=str)
+_edit_room_parser.add_argument("new_name", type=str)
+_edit_room_parser.set_defaults(func=_edit_room)
 
 _find_room_parser = _subparsers.add_parser(
 	name="find-room",
@@ -167,6 +182,18 @@ _remove_reservation_parser.add_argument("week", type=_parse_week)
 _remove_reservation_parser.add_argument("day", type=_parse_day)
 _remove_reservation_parser.add_argument("time_window", type=_parse_interval)
 _remove_reservation_parser.set_defaults(func=_remove_reservation)
+
+_edit_reservation_parser = _subparsers.add_parser(
+	name="edit",
+	description="edit a reservation.",
+	help="edit a reservation."
+)
+_edit_reservation_parser.add_argument("id", type=_parse_id)
+_edit_reservation_parser.add_argument("--name", type=str)
+_edit_reservation_parser.add_argument("--week", type=_parse_week)
+_edit_reservation_parser.add_argument("--day", type=_parse_day)
+_edit_reservation_parser.add_argument("--window", type=_parse_interval)
+_edit_reservation_parser.set_defaults(func=_edit_reservation)
 
 _add_reservation_weekly_parser = _subparsers.add_parser(
 	name="add-weekly",
